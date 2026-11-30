@@ -31,7 +31,7 @@ int allocate_coeffs(int nPoly, double ***delay, double ***wet, double ***dry,
     return -1; // Allocation failed
   }
 
-  // Allocate memory for all rows in the arrays - this ensure contigious in memory which fortran needs
+  // Allocate memory for all rows in the arrays - this ensures contiguous in memory, which Fortran needs
   (*delay)[0] = (double *)malloc((CALC_POLY_ORDER + 1) * nPoly * sizeof(double));
   (*wet)[0]   = (double *)malloc((CALC_POLY_ORDER + 1) * nPoly * sizeof(double));
   (*dry)[0]   = (double *)malloc((CALC_POLY_ORDER + 1) * nPoly * sizeof(double));
